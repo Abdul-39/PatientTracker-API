@@ -25,6 +25,7 @@ namespace PatientTrackerAPI.Services
                     Age = p.Age,
                     Gender = p.Gender,
                     Contact = p.Contact,
+                    DoctorId = p.DoctorId,
                     DoctorName = p.Doctor.Name
                 })
                 .ToListAsync();
@@ -43,9 +44,56 @@ namespace PatientTrackerAPI.Services
                     Age = p.Age,
                     Gender = p.Gender,
                     Contact = p.Contact,
+                    DoctorId = p.DoctorId,
                     DoctorName = p.Doctor.Name
                 })
                 .FirstOrDefaultAsync();
         }
+        // Add Patient Method
+        public Patient AddPatient(Patient patient)
+        {
+            _context.Patients.Add(patient);
+
+            _context.SaveChanges();
+
+            return patient;
+        }
+
+        // Update Pateint Method
+
+        public Patient? UpdatePatient(int id, Patient patient)
+        {
+            var existingPatient = _context.Patients.Find(id);
+
+            if (existingPatient == null)
+                return null;
+
+            existingPatient.Name = patient.Name;
+            existingPatient.Age = patient.Age;
+            existingPatient.Gender = patient.Gender;
+            existingPatient.Contact = patient.Contact;
+            existingPatient.DoctorId = patient.DoctorId;
+
+            _context.SaveChanges();
+
+            return existingPatient;
+        }
+
+        // Delete Patient
+        public bool DeletePatient(int id)
+        {
+            var patient = _context.Patients.Find(id);
+
+            if (patient == null)
+                return false;
+
+            _context.Patients.Remove(patient);
+
+            _context.SaveChanges();
+
+            return true;
+        }
+
+
     }
 }

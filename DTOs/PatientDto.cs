@@ -12,6 +12,9 @@
 
         public string? Contact { get; set; }
 
+        // Add this property
+        public int? DoctorId { get; set; }
+
         public string? DoctorName { get; set; }
     }
 }

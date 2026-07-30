@@ -36,5 +36,60 @@ namespace PatientTrackerAPI.Controllers
 
             return Ok(patient);
         }
+
+        // Post End Point
+        [HttpPost]
+        public IActionResult AddPatient(Patient patient)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            var result = _service.AddPatient(patient);
+
+            return Ok(result);
+        }
+
+        // Put End Point
+        [HttpPut("{id}")]
+        public IActionResult UpdatePatient(int id, Patient patient)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            if (id != patient.Id)
+            {
+                return BadRequest();
+            }
+
+            var result = _service.UpdatePatient(id, patient);
+
+            if (result == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(result);
+        }
+
+        // DELETE: api/patients/5
+        [HttpDelete("{id}")]
+        public IActionResult DeletePatient(int id)
+        {
+            var result = _service.DeletePatient(id);
+
+            if (!result)
+            {
+                return NotFound();
+            }
+
+            return Ok(new
+            {
+                message = "Patient deleted successfully."
+            });
+        }
     }
 }
